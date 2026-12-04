@@ -95,6 +95,11 @@ h2 .cnt{font-size:13px;color:var(--ink2);font-weight:500;margin-left:8px}
 
 /* related groups (collapsible, closed by default) */
 .gcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:9px;overflow:hidden}
+/* wide screens: two-column grid, top-aligned so an open card doesn't stretch its neighbour */
+@media (min-width:900px){
+  #groupList{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+  #groupList .gcard{margin-bottom:0}
+}
 .gcard>summary{display:flex;align-items:center;gap:10px;padding:12px 15px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;min-height:48px}
 .gcard>summary::-webkit-details-marker{display:none}
 .gcard>summary:hover{background:var(--surface2)}
