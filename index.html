@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>KAMAKEN FCPテクニック○選リスト</title>
+<meta name="description" content="KAMAKENさんのFinal Cut Proテクニック○選系動画18本に登場するテクニック155項目の非公式索引。テクニック名から該当場面へ飛べます。">
+<meta property="og:title" content="KAMAKEN FCPテクニック○選リスト">
+<meta property="og:description" content="KAMAKENさんのFCPテクニック○選系18本・テクニック155項目の非公式索引。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f2; --surface:#ffffff; --surface2:#ececea;
+  --ink:#1c1e21; --ink2:#565b61; --line:#d9dad5;
+  --accent:#c93a22; --accent-ink:#a82e1a; --accent-soft:#fbeae6;
+  --chip:#ffffff;
+  --shadow:0 1px 2px rgba(20,20,20,.06),0 8px 24px rgba(20,20,20,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 64px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* slim header */
+header.top{padding:14px 0 2px}
+h1{font-size:20px;font-weight:900;line-height:1.35;margin:0}
+h1 .fcp{color:var(--accent)}
+.sub{color:var(--ink2);font-size:13px;margin:4px 0 0}
+
+/* toolbar: sticky header = search row + one-row chip bar (2 rows max).
+   Title and the result count scroll away with the page. */
+.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:8px;align-items:stretch}
+.searchbox{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:0 12px}
+.searchbox:focus-within{border-color:var(--accent)}
+.searchbox svg{flex:none;color:var(--ink2)}
+#q{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:8px 0;outline:none;min-width:0}
+#q::placeholder{color:var(--ink2)}
+#clearBtn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+#clearBtn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin-top:6px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-height:30px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chip .n{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink2);font-weight:600}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed="true"] .n{color:rgba(255,255,255,.85)}
+.resultline{margin:8px 2px 0;font-size:13px;color:var(--ink2)}
+.resultline b{color:var(--accent-ink)}
+
+/* phone: same two-row sticky header, just tightened a touch more */
+@media (max-width:640px){
+  header.top{padding:12px 0 0}
+  h1{font-size:18px}
+  .sub{font-size:12.5px}
+  .toolbar{padding:5px 0}
+  #clearBtn{min-height:38px;padding:0 11px;font-size:14px}
+  .chip{min-height:29px;padding:3px 9px}
+  .resultline{margin-top:6px}
+}
+
+/* sections */
+section{margin-top:30px}
+#videoSection,#flatSection,#groupSection{margin-top:18px}
+h2{font-size:19px;font-weight:900;margin:0 0 4px}
+h2 .cnt{font-size:13px;color:var(--ink2);font-weight:500;margin-left:8px}
+.secdesc{color:var(--ink2);font-size:13.5px;margin:0 0 14px}
+
+/* video cards */
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 16px 12px;margin-bottom:14px}
+.vmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--ink2);margin-bottom:2px}
+.vtitle{font-size:16.5px;font-weight:900;line-height:1.45;margin:0}
+.vtitle a{text-decoration:none}
+.vtitle a:hover{color:var(--accent-ink);text-decoration:underline}
+.vsummary{font-size:14px;margin:8px 0 0;background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.vlisthead{font-size:12px;font-weight:900;color:var(--ink2);margin:12px 0 2px}
+.vlist{list-style:none;margin:0;padding:0;columns:2;column-gap:22px}
+@media (max-width:640px){ .vlist{columns:1} }
+.vlist li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.vlist a{display:flex;align-items:baseline;gap:7px;text-decoration:none;padding:7px 2px;font-size:14px}
+.vlist a:hover{color:var(--accent-ink)}
+.vlist a .arr{flex:none;color:var(--accent);font-size:11px}
+.vlist .tname{flex:1 1 auto;min-width:0;font-weight:500}
+.vlist .vtag{flex:none;align-self:center;font-size:10.5px;font-weight:700;line-height:1.6;color:var(--accent-ink);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:999px;padding:0 7px;white-space:nowrap}
+.vopen{font-size:13px;font-weight:700;color:var(--accent-ink);text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:4px 0;min-height:30px}
+.vopen:hover{text-decoration:underline}
+
+/* related groups (collapsible, closed by default) */
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:9px;overflow:hidden}
+.gcard>summary{display:flex;align-items:center;gap:10px;padding:12px 15px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;min-height:48px}
+.gcard>summary::-webkit-details-marker{display:none}
+.gcard>summary:hover{background:var(--surface2)}
+.gname-h{font-weight:900;font-size:15px;line-height:1.4;flex:1 1 auto;min-width:0}
+.gcnt{flex:none;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--ink2)}
+.gchev{flex:none;color:var(--accent);font-size:12px;transition:transform .18s ease}
+.gcard[open ]>summary .gchev{transform:rotate(90deg)}
+.gcard[open ]>summary{border-bottom:1px solid var(--line)}
+.glist{list-style:none;margin:0;padding:0}
+.grow{display:flex;align-items:flex-start;gap:14px;padding:11px 15px 12px;border-bottom:1px solid var(--line)}
+.grow:last-child{border-bottom:none}
+.grow:hover{background:var(--surface2)}
+.gmain{flex:1 1 auto;min-width:0}
+.glink{font-weight:700;font-size:14.5px;line-height:1.45;text-decoration:none;display:flex;gap:7px;align-items:baseline}
+.glink .arr{flex:none;color:var(--accent);font-size:11px}
+.glink:hover{color:var(--accent-ink);text-decoration:underline}
+.gexp{margin:3px 0 0;padding-left:19px;font-size:13px;line-height:1.6;color:var(--ink2);font-weight:500}
+.gmeta{flex:0 1 34%;font-size:12px;line-height:1.5;color:var(--ink2);text-align:right;padding-top:2px}
+.gmeta .gyear{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+@media (max-width:640px){
+  .grow{flex-direction:column;gap:3px;padding:11px 14px 12px}
+  .gmain{width:100%}
+  .gmeta{flex:none;text-align:left;max-width:100%;padding-top:0;padding-left:19px}
+}
+@media (prefers-reduced-motion: reduce){
+  .gchev{transition:none}
+}
+
+/* flat technique list (filtered view) */
+.flist{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.frow{display:flex;align-items:flex-start;gap:14px;padding:13px 16px 14px;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:none}
+.frow:hover{background:var(--surface2)}
+.fmain{flex:1 1 auto;min-width:0}
+.fname{font-weight:700;font-size:15.5px;line-height:1.45;text-decoration:none;display:flex;gap:7px;align-items:baseline}
+.fname .arr{flex:none;color:var(--accent);font-size:11px}
+.fname:hover{color:var(--accent-ink);text-decoration:underline}
+.fexp{margin:4px 0 0;padding-left:19px;font-size:13px;line-height:1.6;color:var(--ink2);font-weight:500}
+.ftag{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;color:var(--accent-ink);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:999px;padding:1px 8px;vertical-align:2px;white-space:nowrap}
+.fname-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.fname-row .fname{flex:0 1 auto}
+.fmeta{flex:0 1 34%;font-size:12px;line-height:1.5;color:var(--ink2);text-align:right;padding-top:2px}
+.fmeta .fdate{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+@media (max-width:640px){
+  .frow{flex-direction:column;gap:3px;padding:12px 14px 13px}
+  .fmain{width:100%}
+  .fexp{padding-left:19px}
+  .fmeta{flex:none;text-align:left;max-width:100%;padding-top:0;padding-left:19px}
+}
+.empty{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:26px 18px;text-align:center;color:var(--ink2)}
+.empty.show{display:block}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
+mark{background:var(--accent-soft);color:inherit;border-radius:2px;padding:0 1px}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>KAMAKEN <span class="fcp">Final Cut Pro</span> テクニック○選リスト</h1>
+  <p class="sub">KAMAKEN（@KAMAKEN）の「○選」系18本・テクニック155項目。テクニック名を押すと、その場面から動画が開きます。</p>
+  <p class="sub">このページは視聴者が個人的に作成した非公式の索引です。KAMAKENさんご本人・関係者とは関係ありません。</p>
+</header>
+
+<div class="toolbar">
+  <div class="searchrow">
+    <label class="searchbox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="テクニック名・グループ名・動画タイトルで検索（例：ダッキング、範囲選択）" autocomplete="off">
+    </label>
+    <button id="clearBtn" type="button">クリア</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="テーマで絞り込み"></div>
+</div>
+
+<p class="resultline" id="resultLine"></p>
+
+<section id="flatSection" class="hidden">
+  <h2 id="flatTitle">絞り込み結果</h2>
+  <p class="secdesc" id="flatDesc">テクニック名を押すと、その場面から再生されます。新しい動画の順に並べています。</p>
+  <div id="flatList" class="flist"></div>
+</section>
+
+<section id="videoSection">
+  <h2>動画一覧<span class="cnt">新しい順・全18本</span></h2>
+  <p class="secdesc">各動画に「何の回か」の一言を付けています。気になるテクニック名を押すと、その場面から再生されます。</p>
+  <div id="videoList"></div>
+</section>
+
+<section id="groupSection">
+  <h2>関連グループ<span class="cnt">近いテクニック同士・全28グループ</span></h2>
+  <p class="secdesc">同じ目的・同じ操作のテクニックを、動画をまたいでまとめています。同じテクニックが複数動画にある場合は新しい順に並ぶので、新しい方の解説から見られます。見出しを押すと開きます。</p>
+  <div id="groupList"></div>
+</section>
+
+<div class="empty" id="emptyBox">条件に合うテクニックがありません。検索語やテーマを変えてみてください。</div>
+
+<footer>
+  <p>データ取得日：2026年12月3日。出典：KAMAKEN（@KAMAKEN）の各動画のチャプター情報。再生数は取得時点の数値です。ショートカットキー80選はチャプターが13区切りのため、80個個別ではなく13区切りで載せています。</p>
+</footer>
+
+</div>
+
+<script>
+var PAYLOAD = {"videos":[{"id":"N_hXB9_y6RY","title":"もっと早く知っておきたかった。Final Cut Proの超絶便利機能10選。","date":"2026-11-17","views":9721,"url":"https://www.youtube.com/watch?v=N_hXB9_y6RY","techniques":[{"name":"1. 再生ヘッドの固定","time":"01:09","start_seconds":69,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=69s","theme":"カット・タイムライン操作","explanation":"ペーストすると再生ヘッドがクリップの末尾へ移動してしまうのを、設定の「編集操作後に再生ヘッドを配置」のチェックを外して防ぐ。貼った直後にその場で再生して確認できる。","group":"再生とプレビュー確認"},{"name":"2. 範囲選択ツール","time":"02:21","start_seconds":141,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=141s","theme":"カット・タイムライン操作","explanation":"範囲選択ツール（R）でクリップの一部分だけを選んでバックスペースで削除する使い方。波形を見ながら再生せずに不要な部分を切り取れるので、カット編集が速くなる。","group":"範囲選択"},{"name":"3. 範囲選択＋ループ再生","time":"03:35","start_seconds":215,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=215s","theme":"カット・タイムライン操作","explanation":"範囲選択とループ再生（Command+L）を組み合わせ、指定した範囲を繰り返し再生し続ける方法。再生を止めずにトランジションの差し替えやキーフレームの微調整を試せる。","group":"範囲選択"},{"name":"4. 範囲を選んで書き出し","time":"06:17","start_seconds":377,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=377s","theme":"書き出し・共有","explanation":"範囲選択ツールで指定した区間だけをそのまま書き出す方法。長い動画からクライアント向けに一部だけサンプルを送りたい時や、一部をショート動画に回したい時に使える。","group":"書き出し"},{"name":"5. エフェクトのコピペ","time":"07:25","start_seconds":445,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=445s","theme":"カット・タイムライン操作","explanation":"属性をペーストする際、Optionを押しながら項目をクリックするとその項目だけを残して他を一括で外せる。項目が多いクリップでも、色味など欲しい分だけを手早くコピーできる。","group":"コピペとプリセットの使い回し"},{"name":"6. Tabキーの移動","time":"09:03","start_seconds":543,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=543s","theme":"テロップ作業","explanation":"テロップのテキスト入力欄へTabキー1回で移動できなくなった問題は、Macのシステム設定でキーボードナビゲーションをオフにすると直る。マウスなしでテロップ編集を進められる。","group":"テロップの作業と量産"},{"name":"7. ドロップゾーンの直接編集","time":"11:42","start_seconds":702,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=702s","theme":"色・エフェクト","explanation":"ドロップゾーン内の画像をダブルクリックし、ビューア上でドラッグして位置とサイズを直接調整する方法。パラメーターを数値でいじるより、全体を見ながら合わせやすい。","group":"タイトルとエンドロール"},{"name":"8. クリップのスライド移動","time":"13:11","start_seconds":791,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=791s","theme":"カット・タイムライン操作","explanation":"トリムツールやOption+ドラッグで、全体の長さを変えずにクリップの表示タイミングや中身の位置をずらす方法。Optionで1フレーム、Shift併用で10フレームずつ動かせる。","group":"タイムラインの移動と配置"},{"name":"9. スナップショット","time":"15:13","start_seconds":913,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=913s","theme":"素材・ライブラリ管理","explanation":"プロジェクトのスナップショットで編集途中の状態を残す方法。複製と違い複合クリップの中身の変更が波及しないので、テロップ入れ前のような区切りの状態を安全に残せる。","group":"素材とプロジェクトの管理"},{"name":"10. マルチカムの再同期","time":"17:19","start_seconds":1039,"link":"https://www.youtube.com/watch?v=N_hXB9_y6RY&t=1039s","theme":"カット・タイムライン操作","explanation":"後から追加したアングルを「選択部分をモニタリングアングルに同期」で自動解析して波形を合わせ直す方法。後付けの音声素材や、ずれてしまった同期のやり直しに使える。","group":"マルチカム"}],"summary":"最新の10選。範囲選択まわりとスナップショットなど、操作系の小技が中心","highlights":["範囲選択＋ループ再生","範囲を選んで書き出し","スナップショット","マルチカムの再同期"]},{"id":"dtT1QNIOhoA","title":"Final Cut Proのガチで使える標準エフェクトを10種類紹介します！！","date":"2026-05-24","views":10897,"url":"https://www.youtube.com/watch?v=dtT1QNIOhoA","techniques":[{"name":"1.ピクセル化","time":"01:44","start_seconds":104,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=104s","theme":"色・エフェクト","explanation":"ピクセル化でモザイクをかける方法。マグネティックマスクで人物全体、Command+ドラッグのオブジェクトトラッカーで顔だけを追従させられ、マスク反転で背景だけにもかけられる。","group":"標準エフェクトの表現"},{"name":"2.ブラー","time":"05:29","start_seconds":329,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=329s","theme":"色・エフェクト","explanation":"ガウスブラーを調整クリップに入れて背景だけをぼかす使い方。背景と同色で埋もれてしまう文字や、動画上に重ねたサムネイル画像を、手前の要素と分離して見やすくする時に使う。","group":"標準エフェクトの表現"},{"name":"3.ドロップシャドウ","time":"06:56","start_seconds":416,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=416s","theme":"色・エフェクト","explanation":"テキストやサムネイル画像に影を付けて立体感を出すエフェクト。背景映像と一体化してのっぺり見える文字を切り離し、メリハリのある見た目にしたい時に使う。","group":"標準エフェクトの表現"},{"name":"4.写真で振り返る","time":"08:32","start_seconds":512,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=512s","theme":"色・エフェクト","explanation":"フリーズフレームに「写真で振り返る」を当て、間に白の単色とクロスディゾルブを挟んで写真を撮ったような演出を作る方法。Vlogの印象的な場面に挟むと効果的。","group":"標準エフェクトの表現"},{"name":"5.レターボックス","time":"10:47","start_seconds":647,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=647s","theme":"色・エフェクト","explanation":"調整クリップにレターボックスを当て、アスペクト比を2.35:1にして上下に黒い帯を出す方法。映像全体を一般的な映画のシネスコサイズの見た目にしたい時に使う。","group":"標準エフェクトの表現"},{"name":"6.ピクチャインピクチャ","time":"11:48","start_seconds":708,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=708s","theme":"色・エフェクト","explanation":"動画を縮小して表示するエフェクト。表示位置やクロップ、中身の位置を直感的に調整でき、空いたスペースに説明文を置くなど、画面の一部に映像を添えたい時に使う。","group":"標準エフェクトの表現"},{"name":"7.コールアウト","time":"13:04","start_seconds":784,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=784s","theme":"色・エフェクト","explanation":"動画の一部分だけを切り出して拡大表示するエフェクト。拡大する場所や中身を直感的に調整でき、背景の不透明度も変えられるので、注目させたい箇所を示す時に使う。","group":"標準エフェクトの表現"},{"name":"8.地震","time":"14:27","start_seconds":867,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=867s","theme":"色・エフェクト","explanation":"テロップに地震エフェクトを当てて文字自体を揺らす方法。そのままポンと出すだけでは伝わらない怒りのセリフなどに、当てるだけで感情の乗った見た目にできる。","group":"標準エフェクトの表現"},{"name":"9.スクレイプ","time":"15:15","start_seconds":915,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=915s","theme":"色・エフェクト","explanation":"スクレイプで横に伸びた見た目を作り、センターにキーフレームを打って横からビュッと出てくるアニメーションにする方法。テレビでもよく見る登場演出を標準機能で作れる。","group":"標準エフェクトの表現"},{"name":"10.ネオン","time":"16:18","start_seconds":978,"link":"https://www.youtube.com/watch?v=dtT1QNIOhoA&t=978s","theme":"色・エフェクト","explanation":"テキストにネオンエフェクトを当て、フェースの不透明度を0にしてアウトラインだけを光らせる使い方。暗い背景のタイトルやサムネイルの文字をネオン管風に見せたい時に使う。","group":"標準エフェクトの表現"}],"summary":"標準エフェクトだけの回。画作り系で、プラグインなしでできる表現の幅","highlights":["ピクセル化","ドロップシャドウ","地震","ネオン"]},{"id":"IN2e2d1V8cA","title":"【時短×効率化】Final Cut Proの知られざる神機能を10個紹介します！","date":"2026-03-21","views":9130,"url":"https://www.youtube.com/watch?v=IN2e2d1V8cA","techniques":[{"name":"1.トリムツールが便利","time":"01:18","start_seconds":78,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=78s","theme":"カット・タイムライン操作","explanation":"トリムツール（T）で隣り合うクリップの境目をドラッグし、前後両方を一度に動かす方法。フルテロップの出だしの早い・遅いを最終確認で直すような微調整の手数が減る。","group":"カットとトリム"},{"name":"2.テロップの置き換え","time":"02:54","start_seconds":174,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=174s","theme":"テロップ作業","explanation":"対象のテロップレイヤーを選んで置き換え先のテロップをダブルクリックすると、文字内容そのままにデザインだけを差し替えられる。単調なテロップの一部だけ変えたい時に速い。","group":"テロップの作業と量産"},{"name":"3.テロップの一括変更","time":"04:26","start_seconds":266,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=266s","theme":"テロップ作業","explanation":"テロップを全選択して別のテロップをダブルクリックすると、文字内容そのままにデザインを一括で差し替えられる。位置やサイズ、フォントも全選択のまままとめて直せる。","group":"テロップの作業と量産"},{"name":"4.タイムライン内の移動","time":"06:23","start_seconds":383,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=383s","theme":"カット・タイムライン操作","explanation":"Command+矢印キーでクリップ間の選択を移動する方法。キーボードから手を離さずに不要なクリップの削除（バックスペース）や非表示（V）まででき、地味な移動の手間が減る。","group":"タイムラインの移動と配置"},{"name":"5.プロジェクトの一括書き出し","time":"07:45","start_seconds":465,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=465s","theme":"書き出し・共有","explanation":"プロジェクトをShiftで複数選択してから書き出すと、まとめて一気に書き出せる。プロジェクトごとに分けた細かい動画が大量にある時、1つずつ開いて書き出す手間がなくなる。","group":"書き出し"},{"name":"6.音声の切り離し","time":"09:35","start_seconds":575,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=575s","theme":"音声・BGM","explanation":"Control+Shift+Sでクリップの音声を完全に分離し、消すか非表示にする方法。インサートで映像だけを使いたい時、後から音声が二重に乗ってしまう事故を防げる。","group":"音量とBGMの編集"},{"name":"7.スマート適合","time":"11:42","start_seconds":702,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=702s","theme":"カット・タイムライン操作","explanation":"縦型のタイムラインに横動画を入れると、被写体を認識して中心に来るよう位置まで自動で補正しながら画面いっぱいに広げる機能。単にフィルで拡大するより被写体が外れにくい。","group":"縦動画とフレーム適合"},{"name":"8.縦動画への変換","time":"14:29","start_seconds":869,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=869s","theme":"素材・ライブラリ管理","explanation":"横動画のプロジェクトを別名で複製する際にフォーマットを縦へ変え、スマート適合にチェックを入れると縦動画版がまとめてできる。YouTube用とSNS用を両方作る時に使う。","group":"縦動画とフレーム適合"},{"name":"9.オーディション機能","time":"15:47","start_seconds":947,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=947s","theme":"カット・タイムライン操作","explanation":"Option+Yで1つのクリップに複数の候補を持たせ、切り替えて比較できる機能。エフェクトの組み合わせなど候補が複数ある時、チェックの付け外しなしで見比べられる。","group":"素材とプロジェクトの管理"},{"name":"10.KenBurnsの速度変更","time":"18:16","start_seconds":1096,"link":"https://www.youtube.com/watch?v=IN2e2d1V8cA&t=1096s","theme":"タイトル・モーション表現","explanation":"Ken Burnsのズームアニメーションの速度変化を、右クリックでイーズイン／アウトや直線など4タイプから選ぶ方法。一定速度で引くなど、場面に合わせて緩急を変えられる。","group":"Ken Burnsとパンの動き"}],"summary":"時短寄りの10個。テロップの置き換えと一括変更、一括書き出し、縦動画への変換","highlights":["テロップの一括変更","プロジェクトの一括書き出し","縦動画への変換","オーディション機能"]},{"id":"09Rxg1xvnw8","title":"すぐにできる！Final Cut Proのテロップクオリティを上げるためのデザインテクニック9選！！","date":"2026-01-10","views":12226,"url":"https://www.youtube.com/watch?v=09Rxg1xvnw8","techniques":[{"name":"色とサイズで変化をつける","time":"02:04","start_seconds":124,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=124s","theme":"テロップの見た目","explanation":"テロップ内の一部分だけ色や文字サイズを変えて、強調する所と抑える所をはっきりさせる方法。ひらがなが続いて単語の区切りが読み取りにくい文章でも、一瞬で意味が入ってくる。","group":"テロップの文字組み"},{"name":"見出しをつける","time":"04:32","start_seconds":272,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=272s","theme":"テロップの見た目","explanation":"長いテロップの上に小さな見出しを付け、単色カスタムをクロップした座布団を敷く方法。本文に集中して読めるようになり、どちらの情報が大事なのかが一瞬で伝わる。","group":"テロップの構成と見せ方"},{"name":"テロップのグルーピング化","time":"06:25","start_seconds":385,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=385s","theme":"テロップの見た目","explanation":"座布団とテロップを組み合わせて項目ごとにグループ化し、大小の差（ジャンプ率）も付ける方法。文字数が多くても、言いたいことを減らさずに見やすく整理できる。","group":"テロップの構成と見せ方"},{"name":"座布団で文字数を減らす","time":"07:30","start_seconds":450,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=450s","theme":"テロップの見た目","explanation":"前置きを1行にし、要点だけを座布団で横並びにグループ化する見せ方。本文の文字数を減らしつつ、対立や並列の関係にある言葉が一瞬で頭に入るようになる。","group":"テロップの色と座布団"},{"name":"座布団でセルフナレーション","time":"08:46","start_seconds":526,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=526s","theme":"テロップの見た目","explanation":"画面の右下に座布団付きの短い文章を置き、状況説明やツッコミ、記号だけの表示を添える方法。ナレーションを付けていない動画でも、状況や笑いのポイントが伝わる。","group":"テロップの色と座布団"},{"name":"アイコン付きテロップ","time":"10:05","start_seconds":605,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=605s","theme":"テロップの見た目","explanation":"発言者の顔を円形に切り抜いたアイコンをテロップに付ける方法。複数人が登場する場面で誰のセリフか一目で分かる。輪郭がはみ出す時は複合クリップ化してから枠を付ける。","group":"テロップの構成と見せ方"},{"name":"切り抜き画像を添える","time":"13:07","start_seconds":787,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=787s","theme":"テロップの見た目","explanation":"人物の切り抜き画像をテロップの後ろに添える方法。画角の外にいる話題の人物など、アイコンでは示せない相手でも誰の話か分かる。切り抜きはマグネティックマスクで作れる。","group":"テロップの構成と見せ方"},{"name":"名言風テロップ","time":"15:14","start_seconds":914,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=914s","theme":"タイトル・モーション表現","explanation":"テロップを上下に分け、不透明度と位置にキーフレームを打って左右から流れる動きを付ける方法。動画の中でいいことを言った場面を、名言のように印象付けて見せられる。","group":"テロップの構成と見せ方"},{"name":"あえてバラバラにする","time":"17:54","start_seconds":1074,"link":"https://www.youtube.com/watch?v=09Rxg1xvnw8&t=1074s","theme":"テロップの見た目","explanation":"文字のサイズや配置をあえてバラバラにし、複合クリップ化してグリッチ系のトランジションをかける方法。納期遅れのようなネガティブな内容に、不安感や危機感を演出できる。","group":"テロップの構成と見せ方"}],"summary":"テロップの見た目を上げるデザイン寄りの回。座布団の使い方が2種入る","highlights":["テロップのグルーピング化","座布団で文字数を減らす","アイコン付きテロップ","名言風テロップ"]},{"id":"HppPUt63__U","title":"【初心者必見】Final Cut Proでのワイプの作り方を４パターン紹介します！","date":"2025-09-21","views":2408,"url":"https://www.youtube.com/watch?v=HppPUt63__U","techniques":[{"name":"クロップツールを使う方法","time":"01:48","start_seconds":108,"link":"https://www.youtube.com/watch?v=HppPUt63__U&t=108s","theme":"色・エフェクト","explanation":"クロップ（Shift+C）で範囲を切り取り、変形（Shift+T）で隅に置く、一番手軽なワイプの作り方。四角のみで枠や角丸は付けられないが、ドロップシャドウで立体感は足せる。","group":"ワイプの作り方"},{"name":"マスクを使う方法","time":"04:23","start_seconds":263,"link":"https://www.youtube.com/watch?v=HppPUt63__U&t=263s","theme":"色・エフェクト","explanation":"シェイプマスクを当て、ぼかし0で曲率やサイズを調整してから変形で隅に配置するワイプの作り方。角を丸めたり、曲率を100%にして円形にしたりと、四角以外の形が作れる。","group":"ワイプの作り方"},{"name":"ピクチャーインピクチャーを使う","time":"05:43","start_seconds":343,"link":"https://www.youtube.com/watch?v=HppPUt63__U&t=343s","theme":"色・エフェクト","explanation":"ピクチャインピクチャエフェクトでワイプを作る方法。枠線の太さや色、角の丸みを調整でき、全画面から縮小するといったビルドイン／アウトのアニメーションも付けられる。","group":"ワイプの作り方"},{"name":"プラグインを使う","time":"08:52","start_seconds":532,"link":"https://www.youtube.com/watch?v=HppPUt63__U&t=532s","theme":"色・エフェクト","explanation":"ワイプ専用プラグイン（ワイプパック）を当てると1発でワイプ化でき、映す範囲も画面上の操作で直感的に調整できる。200種類以上のデザインと登場アニメーションが使える。","group":"ワイプの作り方"},{"name":"【応用編】被写体を追従させる方法","time":"11:52","start_seconds":712,"link":"https://www.youtube.com/watch?v=HppPUt63__U&t=712s","theme":"色・エフェクト","explanation":"オブジェクトトラッカーで被写体の動きを解析し、そのデータを変形に割り当てて顔を画面中央に固定してからワイプを当てる方法。動く人物がワイプからはみ出さなくなる。","group":"ワイプの作り方"}],"summary":"ワイプだけの単題回。作り方4通りと、被写体を追従させる応用","highlights":["クロップツールを使う方法","マスクを使う方法","ピクチャーインピクチャーを使う","被写体を追従させる方法"]},{"id":"Uaym0n5BtGM","title":"初心者必見！テロップのクオリティを簡単に上げるテクニックを10個紹介！！","date":"2025-06-24","views":5275,"url":"https://www.youtube.com/watch?v=Uaym0n5BtGM","techniques":[{"name":"①背景と分離","time":"01:37","start_seconds":97,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=97s","theme":"テロップの見た目","explanation":"背景と同化してしまうテロップに、背景と反対の色、アウトライン、ブラー付きの縁、ドロップシャドウ、座布団などで差を付ける方法。白背景に白文字のような見づらさを解消する基本。","group":"テロップの色と座布団"},{"name":"②テロップの配色","time":"04:22","start_seconds":262,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=262s","theme":"テロップの見た目","explanation":"文字色とアウトライン色の明暗差（コントラスト）をはっきりさせる配色の考え方。内側を明るく外側を暗く、または同系色の濃淡で分けることで、読みやすいテロップになる。","group":"テロップの色と座布団"},{"name":"③フォント選び","time":"05:49","start_seconds":349,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=349s","theme":"テロップの見た目","explanation":"内容に合ったフォントへ変えるだけで、楽しさや怒りといった感情の伝わり方が変わるという話。基本のテロップは読みやすいゴシック体にし、デザイン系のフォントは要所だけに使う。","group":"テロップの文字組み"},{"name":"④セーフマージン","time":"08:50","start_seconds":530,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=530s","theme":"テロップの見た目","explanation":"テロップを画面端に寄せず、タイトルセーフゾーン（目安は画面の95%）の内側に配置する考え方。余白がそろって窮屈さがなくなり、場面が変わっても位置が統一されて見える。","group":"テロップの文字組み"},{"name":"⑤文字サイズ","time":"13:44","start_seconds":824,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=824s","theme":"テロップの見た目","explanation":"動画のトーンに合わせてテロップの文字サイズを選ぶ考え方。エンタメ系は大きめ、ドキュメンタリーやおしゃれなVlogは小さめにすると、内容と見た目の違和感がなくなる。","group":"テロップの文字組み"},{"name":"⑥文字間隔","time":"14:51","start_seconds":891,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=891s","theme":"テロップの見た目","explanation":"文字間隔を詰めると締まった印象に、広げると余白感のある雰囲気になるという使い分けの話。エンタメ系は狭め、おしゃれ系やミニマル系は広めが合い、両方試して決める。","group":"テロップの文字組み"},{"name":"⑦カーニング","time":"16:40","start_seconds":1000,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=1000s","theme":"テロップの見た目","explanation":"文字全体ではなく1文字ごとの間隔をカーソルの位置で個別に調整するカーニングの話。小さい文字の両脇や記号の前後など、間隔がバラバラで気持ち悪い箇所を整える時に使う。","group":"テロップの文字組み"},{"name":"⑧句読点は不要","time":"21:35","start_seconds":1295,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=1295s","theme":"テロップの見た目","explanation":"テロップには句読点を入れない方がいいという話。なくても意味は通じるものを省くことで全体のまとまりが良くなる。テレビのテロップでも句読点はほぼ使われていない。","group":"テロップの文字組み"},{"name":"⑨改行時は左揃え","time":"22:28","start_seconds":1348,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=1348s","theme":"テロップの見た目","explanation":"2行になるテロップは中央揃えではなく左揃えにする話。人は左から右へ読むため、行頭がそろっている方が読み始めを探さずに済む。ブロック全体の位置は中央に置く。","group":"テロップの文字組み"},{"name":"⑩強調時のサイズ色","time":"23:58","start_seconds":1438,"link":"https://www.youtube.com/watch?v=Uaym0n5BtGM&t=1438s","theme":"テロップの見た目","explanation":"強調したい部分だけ色を変える、大きくする、逆に補足情報は小さくするという見せ方。「1000万円」のような肝心の数字が、文章の中で埋もれずに伝わるようになる。","group":"テロップの文字組み"}],"summary":"テロップの基礎作法の回。配色、フォント、カーニング、セーフマージン","highlights":["フォント選び","カーニング","セーフマージン","強調時のサイズ色"]},{"id":"MjhywzotGyw","title":"初心者から上級者まで！絶対に使ったほうがいい調整クリップの活用術を５つ紹介します！！","date":"2025-04-14","views":6265,"url":"https://www.youtube.com/watch?v=MjhywzotGyw","techniques":[{"name":"基本的な使い方","time":"01:32","start_seconds":92,"link":"https://www.youtube.com/watch?v=MjhywzotGyw&t=92s","theme":"色・エフェクト","explanation":"調整クリップはエフェクトを入れる箱で、Option+Aで置く。複数クリップにまたがって同じエフェクトをかけられ、元素材をいじらないので消せばすぐ元に戻せる。","group":"調整クリップと色調整"},{"name":"色味調整","time":"03:52","start_seconds":232,"link":"https://www.youtube.com/watch?v=MjhywzotGyw&t=232s","theme":"色・エフェクト","explanation":"ログ撮影で色が薄い素材を、調整クリップ1枚でまとめて色補正する方法。クリップごとに調整する手間がなくなり、カラーグレーディングではほぼ必須の使い方になる。","group":"調整クリップと色調整"},{"name":"選択範囲ツール","time":"05:29","start_seconds":329,"link":"https://www.youtube.com/watch?v=MjhywzotGyw&t=329s","theme":"色・エフェクト","explanation":"範囲選択ツールで範囲を選び、エフェクトを選んでOption+Aを押すと、その範囲にエフェクト入りの調整クリップが直接できる。置いてから入れる2段階が1段階で済む。","group":"範囲選択"},{"name":"レターボックス","time":"07:50","start_seconds":470,"link":"https://www.youtube.com/watch?v=MjhywzotGyw&t=470s","theme":"色・エフェクト","explanation":"調整クリップのクロップやレターボックスエフェクトで上下に黒帯を付け、映画風の雰囲気を出す方法。全体に一括でかけられるが、下の文字が隠れるので重なり順に注意する。","group":"調整クリップと色調整"},{"name":"拡大・縮小","time":"10:30","start_seconds":630,"link":"https://www.youtube.com/watch?v=MjhywzotGyw&t=630s","theme":"色・エフェクト","explanation":"拡大や縮小、白黒化を調整クリップ側で行う方法。音声入りの元クリップを切らないので切り替わり時のブツッというノイズが出ず、コピペで他の場面にも使い回せる。","group":"調整クリップと色調整"},{"name":"メモ","time":"14:41","start_seconds":881,"link":"https://www.youtube.com/watch?v=MjhywzotGyw&t=881s","theme":"素材・ライブラリ管理","explanation":"調整クリップにタスク用マーカーを打ち、クライアントの要望をその場でメモする方法。打ち合わせで出た修正点を、完了チェックを付けながらタスクとして管理できる。","group":"調整クリップと色調整"}],"summary":"調整クリップ単題。色味やレターボックスを1枚かませて全体にかける使い方","highlights":["色味調整","レターボックス","拡大・縮小","メモ"]},{"id":"09c_0RHAvA4","title":"映画っぽいおしゃれなエンドロールの作り方を３つ紹介！","date":"2025-03-15","views":6834,"url":"https://www.youtube.com/watch?v=09c_0RHAvA4","techniques":[{"name":"Final Cut Proのデフォルト機能で作る方法","time":"01:30","start_seconds":90,"link":"https://www.youtube.com/watch?v=09c_0RHAvA4&t=90s","theme":"タイトル・モーション表現","explanation":"標準のタイトル「スクロール」に文字を入れるだけで作れるエンドロール。速度はレイヤーの長さで調整し、名前と説明の区切りはタブキーで入れるのがコツになる。","group":"タイトルとエンドロール"},{"name":"プラグインを使う方法①（縦スクロール）","time":"05:52","start_seconds":352,"link":"https://www.youtube.com/watch?v=09c_0RHAvA4&t=352s","theme":"タイトル・モーション表現","explanation":"自作プラグインの縦スクロール版。速度をインスペクターで数値指定でき、左右の文字を別欄に入れるだけなのでタブ区切りが不要で、行間や間隔もまとめて調整できる。","group":"タイトルとエンドロール"},{"name":"プラグインを使う方法②（横スクロール）","time":"14:05","start_seconds":845,"link":"https://www.youtube.com/watch?v=09c_0RHAvA4&t=845s","theme":"タイトル・モーション表現","explanation":"テレビ番組風の横スクロール版。テキストは最大10個まで数を調整でき、文字を入れるだけで左揃えに整う。フォントやサイズは未選択状態から一括で変更できる。","group":"タイトルとエンドロール"}],"summary":"エンドロール単題。標準機能で作る方法と、プラグインの縦・横スクロール","highlights":["Final Cut Proのデフォルト機能で作る方法","プラグインを使う方法①（縦スクロール）","プラグインを使う方法②（横スクロール）"]},{"id":"EVOLeLyrVK4","title":"誰でもすぐにできる！超簡単に動画のクオリティを上げるテクニック8選！","date":"2025-01-13","views":11769,"url":"https://www.youtube.com/watch?v=EVOLeLyrVK4","techniques":[{"name":"文字強調","time":"01:53","start_seconds":113,"link":"https://www.youtube.com/watch?v=EVOLeLyrVK4&t=113s","theme":"テロップの見た目","explanation":"テロップの一部分だけ色やサイズを変えて強調する方法。セリフに合わせてクリップを切り、強調したい言葉を後から出すと、先に全部見えるネタバレ感を避けられる。","group":"テロップの文字組み"},{"name":"文字数が多いとき","time":"04:32","start_seconds":272,"link":"https://www.youtube.com/watch?v=EVOLeLyrVK4&t=272s","theme":"テロップの見た目","explanation":"文字を大きくすると画面からはみ出す時に、テキストの調整Xを狭めて細身にする方法。90％程度なら見た目はほぼ変わらず、サイズを下げずに画面内に収められる。","group":"テロップの色と座布団"},{"name":"セリフが被ったときのテロップ","time":"06:11","start_seconds":371,"link":"https://www.youtube.com/watch?v=EVOLeLyrVK4&t=371s","theme":"テロップの見た目","explanation":"2人が同じセリフを言った時に、テロップを複製して色分けし、クロップで2色に分ける方法。複合クリップ化すればセリフに合わせて文字を出すこともできる。","group":"テロップの構成と見せ方"},{"name":"インサート","time":"09:00","start_seconds":540,"link":"https://www.youtube.com/watch?v=EVOLeLyrVK4&t=540s","theme":"カット・タイムライン操作","explanation":"喋っている映像の合間に、説明対象の映像や画像を差し込む方法。情報が伝わりやすくなるうえ、同じ画角が続く単調さを避けられ、動画のクオリティが上がる。","group":"カットとトリム"},{"name":"白パカ","time":"10:36","start_seconds":636,"link":"https://www.youtube.com/watch?v=EVOLeLyrVK4&t=636s","theme":"色・エフェクト","explanation":"場面の間に白い単色を数フレーム挟み、ピカッと光らせて切り替える方法。同じ動作の繰り返しやリプレイなど、場面が完全に変わったことを分かりやすく示せる。","group":"標準エフェクトの表現"},{"name":"Jカット","time":"13:34","start_seconds":814,"link":"https://www.youtube.com/watch?v=EVOLeLyrVK4&t=814s","theme":"音声・BGM","explanation":"次の場面の音声を先に流してから映像を切り替える方法。雨や電車など環境音がある場面で使うと視聴者に次の場面の予感が生まれ、切り替えの違和感が減る。","group":"音のつなぎと加工"},{"name":"エコー","time":"16:28","start_seconds":988,"link":"https://www.youtube.com/watch?v=EVOLeLyrVK4&t=988s","theme":"音声・BGM","explanation":"強調したい言葉や笑いのポイントの部分だけを切り分け、空間系エフェクトでエコーをかける方法。前後にクロスフェードをかけると、かかり方が急に変わらず自然に馴染む。","group":"音のつなぎと加工"},{"name":"リバーブ","time":"20:05","start_seconds":1205,"link":"https://www.youtube.com/watch?v=EVOLeLyrVK4&t=1205s","theme":"音声・BGM","explanation":"BGMを途中で止める位置で速度を0％にし、後半に大聖堂のリバーブを当てて残響でふわっと終わらせる方法。オチの直前や、音楽を綺麗に切りたい時に使える。","group":"音のつなぎと加工"}],"summary":"仕上げ系の8選。テロップの処理と、Jカットやエコーなど音のつなぎ","highlights":["Jカット","エコー","リバーブ","白パカ"]},{"id":"g98-3OikREA","title":"編集作業を超効率化させる厳選テクニック6選を紹介します！","date":"2024-09-01","views":9118,"url":"https://www.youtube.com/watch?v=g98-3OikREA","techniques":[{"name":"複合クリップ","time":"01:55","start_seconds":115,"link":"https://www.youtube.com/watch?v=g98-3OikREA&t=115s","theme":"カット・タイムライン操作","explanation":"カット前に素材をOption+Gで複合クリップ化しておく方法。終盤に音量などを直したくなっても、複合クリップの中を直せば分割した全クリップに反映される。","group":"複合クリップとクリップの構造"},{"name":"カット作業","time":"04:26","start_seconds":266,"link":"https://www.youtube.com/watch?v=g98-3OikREA&t=266s","theme":"カット・タイムライン操作","explanation":"素材を2倍速にしてカットし、終わったら元に戻す進め方。波形表示で無音部分を見分け、「再生ヘッドの位置までトリム」をキーに割り当てるとカットと削除が1回で済む。","group":"カットとトリム"},{"name":"マーカー機能","time":"12:15","start_seconds":735,"link":"https://www.youtube.com/watch?v=g98-3OikREA&t=735s","theme":"カット・タイムライン操作","explanation":"カット中に気づいた言い間違いやインサート予定を、Mキーのタスク用マーカーにメモして残す方法。カット作業に集中したまま、後でやることを忘れずに管理できる。","group":"マーカーとToDo"},{"name":"テロップ作業","time":"14:34","start_seconds":874,"link":"https://www.youtube.com/watch?v=g98-3OikREA&t=874s","theme":"テロップ作業","explanation":"テロップを全編に伸ばしてセリフごとに切り、Option+Command+4とTabキーで入力欄へ移る方法。マウスを使わずCommand+左右で次のテロップへ進め、入力が速くなる。","group":"テロップの作業と量産"},{"name":"素材管理","time":"19:40","start_seconds":1180,"link":"https://www.youtube.com/watch?v=g98-3OikREA&t=1180s","theme":"素材・ライブラリ管理","explanation":"よく使う音源や画像を素材専用ライブラリに集め、キーワードでタグ付けする方法。Finderを開かずFCP画面だけで素材を持ってこられ、目当ての効果音も探しやすくなる。","group":"素材とプロジェクトの管理"},{"name":"Paste","time":"21:31","start_seconds":1291,"link":"https://www.youtube.com/watch?v=g98-3OikREA&t=1291s","theme":"カット・タイムライン操作","explanation":"コピペ管理アプリPasteに、よく使うテロップと効果音のセットを保存しておく方法。コピー履歴やグループから呼び出せるので、次回以降の使い回しが速くなる。","group":"コピペとプリセットの使い回し"}],"summary":"効率化の手順寄りの回。カット作業とテロップ作業の進め方そのものが中身","highlights":["カット作業","テロップ作業","素材管理","Paste"]},{"id":"iEHDACXE2kA","title":"超簡単に出来る！Final Cut Proで作れるテロップアニメーション５選！","date":"2024-07-18","views":16244,"url":"https://www.youtube.com/watch?v=iEHDACXE2kA","techniques":[{"name":"ポヨンと出てくるテロップ","time":"01:38","start_seconds":98,"link":"https://www.youtube.com/watch?v=iEHDACXE2kA&t=98s","theme":"タイトル・モーション表現","explanation":"アンカーポイントを文字の中央に合わせ、スケールに0％、110％、95％、100％とキーフレームを打つ方法。可愛らしく見せたい時や強調したい時に使える。","group":"テロップアニメーション"},{"name":"横からスライドしてくるテロップ","time":"04:59","start_seconds":299,"link":"https://www.youtube.com/watch?v=iEHDACXE2kA&t=299s","theme":"タイトル・モーション表現","explanation":"位置のキーフレームで左からスライドさせ、方向ブラーとネオンを重ねる方法。ブラーが消えながら光って止まるので、ビジネス系動画などに合う豪華な出し方になる。","group":"テロップアニメーション"},{"name":"横からブワーっと出てくるテロップ","time":"09:38","start_seconds":578,"link":"https://www.youtube.com/watch?v=iEHDACXE2kA&t=578s","theme":"タイトル・モーション表現","explanation":"ディストーションのスクレイプを当て、センターを左端から右へキーフレームで動かす方法。エフェクト1個で派手に崩れながら出てくるので、強い強調のアクセントになる。","group":"テロップアニメーション"},{"name":"ビヨンと伸びるテロップ","time":"11:14","start_seconds":674,"link":"https://www.youtube.com/watch?v=iEHDACXE2kA&t=674s","theme":"タイトル・モーション表現","explanation":"アンカーポイントを文字の下側に置き、スケールのY方向に0％、140％、100％とキーフレームを打つ方法。テロップの中の単語など、一部分を強調する時に使える。","group":"テロップアニメーション"},{"name":"ガタガタ揺れるテロップ","time":"13:12","start_seconds":792,"link":"https://www.youtube.com/watch?v=iEHDACXE2kA&t=792s","theme":"タイトル・モーション表現","explanation":"変形のキーフレームを1フレームずつ四隅へずらして揺らし、地震エフェクトで残像感を足す方法。ツッコミや怒っているセリフなど、感情を強く見せたい時に使える。","group":"テロップアニメーション"},{"name":"プリセットの保存方法","time":"15:52","start_seconds":952,"link":"https://www.youtube.com/watch?v=iEHDACXE2kA&t=952s","theme":"テロップ作業","explanation":"作ったテロップアニメーションをエフェクトプリセットとして保存する方法。「タイミングを保持」にしておくと、テロップの長さが変わってもアニメーション速度が変わらない。","group":"コピペとプリセットの使い回し"}],"summary":"テロップの動きだけの回。出し方のバリエーション5種とプリセット保存","highlights":["ポヨンと出てくるテロップ","横からスライドしてくるテロップ","ガタガタ揺れるテロップ","プリセットの保存方法"]},{"id":"WQsSxigY9Xc","title":"Final Cut Proの作業効率を爆上げするテクニック10選！","date":"2024-02-04","views":9118,"url":"https://www.youtube.com/watch?v=WQsSxigY9Xc","techniques":[{"name":"フレームサイズの適合","time":"01:13","start_seconds":73,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=73s","theme":"カット・タイムライン操作","explanation":"空間適合をフィットからフィルに変え、素材を画面いっぱいに自動で広げる方法。複数素材をまとめて選んでも一括で合うので、比率の違う写真が多い時に時短になる。","group":"縦動画とフレーム適合"},{"name":"ブラウザとタイトルの切り替え","time":"03:10","start_seconds":190,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=190s","theme":"画面・表示設定","explanation":"ライブラリブラウザへはCommand+1、タイトルとジェネレーターへはOption+Command+1で切り替える方法。小さいアイコンへカーソルを運ぶ手間がなくなる。","group":"画面と表示の設定"},{"name":"選択範囲にトリム","time":"04:31","start_seconds":271,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=271s","theme":"カット・タイムライン操作","explanation":"範囲選択ツールで使いたい部分だけを選び、Option+¥を押して前後を切り落とす方法。素材の真ん中の一部分だけを取り出したい時に、カットと削除を繰り返さず済む。","group":"カットとトリム"},{"name":"FCPへのオリジナル音源の追加","time":"05:14","start_seconds":314,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=314s","theme":"素材・ライブラリ管理","explanation":"よく使うBGMや効果音をFinal Cut Proサウンドエフェクツのフォルダに入れ、再起動してブラウザに表示させる方法。対応するのはMP3やWAVで、AACは認識されない。","group":"素材とプロジェクトの管理"},{"name":"複数クリップの一括編集","time":"07:43","start_seconds":463,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=463s","theme":"カット・タイムライン操作","explanation":"並んだクリップの継続時間をまとめて変える方法。編集点の拡張（Shift+X）か、全選択して継続時間を変更してから切ると、1個ずつ伸ばす手間がなくなる。","group":"複合クリップとクリップの構造"},{"name":"マルチカムクリップの便利な使い方","time":"11:02","start_seconds":662,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=662s","theme":"カット・タイムライン操作","explanation":"1つの素材をマルチカムクリップ内で複製し、拡大版や白黒版をアングルとして用意する方法。編集しながらアングルを選ぶだけで切り替えられ、エフェクトをかける手間が1回で済む。","group":"マルチカム"},{"name":"ビューアの拡大縮小","time":"14:43","start_seconds":883,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=883s","theme":"画面・表示設定","explanation":"ビューアにもタイムラインと同じCommand++／−の拡大縮小が効くという使い方。Hのハンドツールで表示位置を動かし、Shift+Zで画面いっぱいの表示に戻せる。","group":"画面と表示の設定"},{"name":"マルチディスプレイ","time":"16:51","start_seconds":1011,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=1011s","theme":"画面・表示設定","explanation":"ビューアやブラウザ、タイムラインを2つ目のディスプレイへ移す方法。色調整は色味の合うディスプレイで、タイムラインは横長の画面で、と環境に合わせて使い分けられる。","group":"画面と表示の設定"},{"name":"キーフレームの速度調整","time":"18:27","start_seconds":1107,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=1107s","theme":"タイトル・モーション表現","explanation":"ズームアニメーションが横にブレて気持ち悪く動く時に、キーフレームをスムーズから線形に変える方法。緩急の付き方が変わり、ブレのないまっすぐな動きになる。","group":"速度とオプティカルフロー"},{"name":"ループ再生","time":"20:32","start_seconds":1232,"link":"https://www.youtube.com/watch?v=WQsSxigY9Xc&t=1232s","theme":"カット・タイムライン操作","explanation":"範囲選択ツールで部分を選び、Command+Lでループ状態にしてスラッシュで再生する方法。効果音の大きさやアニメーションの微調整を、繰り返し聞きながら合わせられる。","group":"再生とプレビュー確認"}],"summary":"効率系の10選。フレーム適合、一括編集、マルチカム、キーフレームの速度調整","highlights":["フレームサイズの適合","複数クリップの一括編集","マルチカムクリップの便利な使い方","キーフレームの速度調整"]},{"id":"R4okls31Kiw","title":"全部知ってたら神！Final Cut Proの知ってたら得するテクニックを10個紹介！","date":"2023-06-12","views":24142,"url":"https://www.youtube.com/watch?v=R4okls31Kiw","techniques":[{"name":"接続クリップの使い方","time":"01:45","start_seconds":105,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=105s","theme":"カット・タイムライン操作","explanation":"クリップに紐づくタイトルや効果音の接続位置を変えたり無効化したりする操作。クリップだけを動かしたいのに周りが付いてくる時に、巻き込みを止めて身軽に編集できる。","group":"複合クリップとクリップの構造"},{"name":"トリムツール","time":"03:48","start_seconds":228,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=228s","theme":"カット・タイムライン操作","explanation":"Tキーで使うトリムツールで、クリップの長さを変えずに中身の再生位置だけをずらす操作。尺は固定したまま、始まりを少し早めたい・遅らせたい場面の調整に向く。","group":"カットとトリム"},{"name":"複合クリップの親クリップ","time":"05:45","start_seconds":345,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=345s","theme":"カット・タイムライン操作","explanation":"複製した複合クリップを「新しい親クリップを参照」で独立させる操作。一部のコピーだけ中身を変えたい時に、他の複製へ変更が連動しなくなるので使い分けができる。","group":"複合クリップとクリップの構造"},{"name":"タイムラインの横スクロール方法","time":"08:27","start_seconds":507,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=507s","theme":"カット・タイムライン操作","explanation":"Shiftキーを押しながら縦スクロールするとタイムラインを横へ動かせる操作。横ホイールのないマウスでも、長いタイムラインの移動でいちいちつまみを掴まずに済む。","group":"タイムラインの移動と配置"},{"name":"ピリオドとカンマ","time":"09:50","start_seconds":590,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=590s","theme":"カット・タイムライン操作","explanation":"ピリオドとカンマで選択中のクリップを1フレームずつ左右へ動かす操作。テロップの表示タイミングなど、マウスでは合わせにくい細かな位置合わせがキーボードで完結する。","group":"タイムラインの移動と配置"},{"name":"パラメータの微調整","time":"10:53","start_seconds":653,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=653s","theme":"カット・タイムライン操作","explanation":"インスペクターの数値をOptionキーを押しながらドラッグすると、通常より細かく値を動かせる操作。位置などを1ピクセル単位で詰めたい微調整の場面で効く。","group":"マスクと変形とクロップ"},{"name":"コピペ後の再生ヘッドの配置","time":"11:57","start_seconds":717,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=717s","theme":"カット・タイムライン操作","explanation":"ペースト後に再生ヘッドが貼り付け位置の終わりへ勝手に動く現象を、環境設定のチェックを外して止める設定。再生位置を変えたくない作業の流れを保てる。","group":"コピペとプリセットの使い回し"},{"name":"デフォルトの色補正","time":"13:15","start_seconds":795,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=795s","theme":"色・エフェクト","explanation":"カラーインスペクターを開いた時に最初に表示されるツールを、環境設定でよく使うものに変える設定。カラーカーブなど毎回使う補正へ、開いてすぐ入れるようになる。","group":"調整クリップと色調整"},{"name":"変形・クロップ・歪み","time":"14:10","start_seconds":850,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=850s","theme":"色・エフェクト","explanation":"変形・クロップ・歪みの調整をReturnキーで完了させる操作と、Commandドラッグで枠の中身だけ動かす小技。小さな完了ボタンを押しに行く手間が省ける。","group":"マスクと変形とクロップ"},{"name":"ピーーーーーーー","time":"16:26","start_seconds":986,"link":"https://www.youtube.com/watch?v=R4okls31Kiw&t=986s","theme":"音声・BGM","explanation":"言ってはいけない言葉に被せる「ピー」音を、オーディオエフェクトのテストオシレーターで作る方法。外部サイトから効果音素材を探して持ち込む必要がなくなる。","group":"音のつなぎと加工"}],"summary":"小技集の10個。接続クリップ、ピリオドとカンマでの移動、パラメータの微調整","highlights":["接続クリップの使い方","トリムツール","ピリオドとカンマ","パラメータの微調整"]},{"id":"QhDBNr_pYFE","title":"【完全保存版】ファイナルカットプロの本気で使えるショートカットキー80選！","date":"2022-12-17","views":14770,"url":"https://www.youtube.com/watch?v=QhDBNr_pYFE","techniques":[{"name":"コピー＆ペースト","time":"01:23","start_seconds":83,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=83s","theme":"カット・タイムライン操作","explanation":"コピーしたクリップの設定をShift+Command+Vで別のクリップへ貼り付け、Shift+Command+Xで取り除く操作群。加工済みの見た目を他のクリップへ一括で揃えられる。","group":"コピペとプリセットの使い回し"},{"name":"タイムラインの拡大縮小","time":"03:00","start_seconds":180,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=180s","theme":"画面・表示設定","explanation":"Commandキー併用やShift+Zでの拡縮、Zのズームツール、Hのハンドツールが紹介される区切り。見たい場所へ寄る・全体へ戻るといった表示の移動が速くなる。","group":"画面と表示の設定"},{"name":"スキミング、スナップ、クリップの非表示","time":"04:28","start_seconds":268,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=268s","theme":"カット・タイムライン操作","explanation":"Sでスキミング、Nでスナップ、Vでクリップの使用・不使用を切り替える区切り。プレビューの追従が邪魔な時や、書き出しから外したいクリップがある時に使う。","group":"再生とプレビュー確認"},{"name":"クリップの拡大縮小","time":"05:45","start_seconds":345,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=345s","theme":"画面・表示設定","explanation":"クリップの高さと音声波形の大きさをキーで変える区切り。カット編集の時は波形を大きくして声の切れ目を見やすくし、終わったら細く戻す使い方が紹介される。","group":"画面と表示の設定"},{"name":"選択範囲","time":"06:20","start_seconds":380,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=380s","theme":"カット・タイムライン操作","explanation":"Rの範囲選択ツールと、I/Oで開始点と終了点を打つ区切り。クリップの一部分だけを選べるので、その区間だけ音量を上げ下げするといった部分調整ができる。","group":"範囲選択"},{"name":"マーカー機能","time":"07:15","start_seconds":435,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=435s","theme":"カット・タイムライン操作","explanation":"Mでマーカーを打ち、Control+Mで消し、Control+Shift+Mで範囲内を一括削除する区切り。覚えておきたい位置への印付けと、その後片付けがキーで完結する。","group":"マーカーとToDo"},{"name":"タイムラインの移動","time":"08:25","start_seconds":505,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=505s","theme":"カット・タイムライン操作","explanation":"矢印キーで1フレーム、編集点やキーフレーム、マーカー間をキーで飛ぶ移動系の区切り。再生ヘッドをマウスで運ぶ場面が減り、確認したい点へすぐ着ける。","group":"タイムラインの移動と配置"},{"name":"カット関係","time":"10:50","start_seconds":650,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=650s","theme":"カット・タイムライン操作","explanation":"BやCommand+Bのカット、Shift+Command+Bの一括カット、トリム、ストーリーライン、JKL再生までがまとまる区切り。カット編集の手数をまとめて減らせる。","group":"カットとトリム"},{"name":"速度調整","time":"17:15","start_seconds":1035,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=1035s","theme":"カット・タイムライン操作","explanation":"Command+Rのリタイミング編集、Shift+Bの速度分割、Shift+Hの静止などが紹介される区切り。一部分だけ速く・遅く・止めるといった速度の演出がキー中心で作れる。","group":"速度とオプティカルフロー"},{"name":"変形ツール・クロップツール・歪みツール、レンダリング","time":"18:38","start_seconds":1118,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=1118s","theme":"色・エフェクト","explanation":"Shift+T/C、Option+Dで変形・クロップ・歪みを切り替え、Control+Rで選択部分だけレンダリングする区切り。画作りの切り替えと重い部分のプレビュー改善が速くなる。","group":"マスクと変形とクロップ"},{"name":"デフォルトのタイトル・ジェネレータ・エフェクト・トランジション","time":"20:54","start_seconds":1254,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=1254s","theme":"タイトル・モーション表現","explanation":"よく使うものをデフォルト登録し、Control+TやOption+Eなどのキーで呼び出す区切り。タイトルやエフェクトを毎回一覧から探して当てる手間がなくなる。","group":"タイトルとエンドロール"},{"name":"オーディオ関係","time":"23:15","start_seconds":1395,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=1395s","theme":"音声・BGM","explanation":"オーディオメーター表示、1dB単位の音量調整、Option+Sのソロ、オーディオ展開、クロスフェードがまとまる区切り。音量合わせとJカットのような音のつなぎに使う。","group":"音量とBGMの編集"},{"name":"インターフェース関係","time":"26:04","start_seconds":1564,"link":"https://www.youtube.com/watch?v=QhDBNr_pYFE&t=1564s","theme":"画面・表示設定","explanation":"ブラウザやインスペクター、エフェクト、ビデオスコープの表示切り替えと、新規プロジェクトや書き出しのキーがまとまる区切り。画面構成の切り替えをマウスなしで行える。","group":"画面と表示の設定"}],"summary":"ショートカット80個を13区切りのカテゴリで紹介。通しで見る回ではなく、辞書として引く回","highlights":["カット関係","オーディオ関係","デフォルトのタイトル・ジェネレータ・エフェクト・トランジション"]},{"id":"KH5naAdAsHc","title":"いくつ知ってる？Final Cut Pro Xのガチで使えるテクニック20選！","date":"2022-07-03","views":66521,"url":"https://www.youtube.com/watch?v=KH5naAdAsHc","techniques":[{"name":"1.グリッドラインの作り方","time":"01:04","start_seconds":64,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=64s","theme":"画面・表示設定","explanation":"三分割のグリッドラインをカスタムオーバーレイで表示させる方法。標準機能に三分割表示がないため、構図やバランスを確認しながら編集したい時に使う。","group":"画面と表示の設定"},{"name":"2.自動速度","time":"02:31","start_seconds":151,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=151s","theme":"カット・タイムライン操作","explanation":"素材のフレームレートから可能な最大のスロー速度を自動で設定する機能。50%や25%といった段階にない速度を数値入力する手間なく、限界まで遅くできる。","group":"速度とオプティカルフロー"},{"name":"3.オプティカルフロー、フレームの合成","time":"03:52","start_seconds":232,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=232s","theme":"色・エフェクト","explanation":"フレーム不足でカクつくスローを補間してなめらかにする画質設定。オプティカルフローでダメな時はフレーム合成を使う、という順で超スローの画作りに使う。","group":"速度とオプティカルフロー"},{"name":"4.Ken Burns","time":"05:16","start_seconds":316,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=316s","theme":"タイトル・モーション表現","explanation":"クロップのKen Burnsで開始と終了の2つの枠を指定し、ズームイン・アウトのアニメーションを付ける機能。静止画や映像に動きを付けたい時にキーフレームなしで作れる。","group":"Ken Burnsとパンの動き"},{"name":"5.前後の自動再生","time":"06:24","start_seconds":384,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=384s","theme":"カット・タイムライン操作","explanation":"Shift+？キーで再生ヘッドを数秒前へ戻して自動再生させる操作。カットしたつなぎ目を確認する時に、マウスで再生位置を戻す手間がなくなる。","group":"再生とプレビュー確認"},{"name":"6.レイヤーを細くする方法","time":"07:14","start_seconds":434,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=434s","theme":"画面・表示設定","explanation":"クリップ表示設定とスライダーの組み合わせでタイムラインのレイヤーを極端に細く表示する方法。レイヤー数が多いプロジェクトで全体を見渡しやすくする。","group":"画面と表示の設定"},{"name":"7.マーカー機能（To Do）","time":"08:02","start_seconds":482,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=482s","theme":"カット・タイムライン操作","explanation":"Mキーで付けたマーカーをTo Do化して使う方法。粗くカットする段階で「後でテロップやインサートを入れる場所」に印を付け、作業のやり忘れを防ぐ。","group":"マーカーとToDo"},{"name":"8.インデックス","time":"09:24","start_seconds":564,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=564s","theme":"素材・ライブラリ管理","explanation":"タイムラインのクリップやマーカーをリスト表示する機能。To Doの管理に加え、テロップをまとめて選んでフォントを一括変更するような横断作業にも使える。","group":"素材とプロジェクトの管理"},{"name":"9.エフェクトのプリセット","time":"10:21","start_seconds":621,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=621s","theme":"色・エフェクト","explanation":"コンプレッサーやイコライザーなど決まったエフェクト設定をプリセット保存する方法。音質調整のような毎回同じ設定を、一発で当てられるようになる。","group":"コピペとプリセットの使い回し"},{"name":"10.エフェクトのスキミング","time":"11:07","start_seconds":667,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=667s","theme":"色・エフェクト","explanation":"Optionキーを押しながらエフェクト一覧にカーソルを合わせ、強さを変えながらプレビューする操作。実際に当てて強度を下げて確認する手間なく、当たりを付けられる。","group":"再生とプレビュー確認"},{"name":"11.オーディオの展開","time":"12:07","start_seconds":727,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=727s","theme":"音声・BGM","explanation":"Option+Sで音声だけを映像と別に伸縮させる操作。音を先に流す場面転換でつなぎを自然にしたり、トランジションで漏れる不要な音声だけを削ったりできる。","group":"音量とBGMの編集"},{"name":"12.BGMの編集","time":"14:02","start_seconds":842,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=842s","theme":"音声・BGM","explanation":"BGMをストーリーライン化してカットと詰めを繰り返し、映像の終わりに長さを合わせる編集法。切れ目はオーディオ展開とクロスフェードでなめらかにつなぐ。","group":"音量とBGMの編集"},{"name":"13.オーディオダッキング","time":"15:43","start_seconds":943,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=943s","theme":"音声・BGM","explanation":"範囲選択ツール（R）でBGMの一部だけを範囲指定し、その区間だけ音量を上下させる方法。キーフレームを手動で動かせば音量変化の速さも調整できる。","group":"音量とBGMの編集"},{"name":"14.オーディオのキーフレーム","time":"16:21","start_seconds":981,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=981s","theme":"音声・BGM","explanation":"タイムラインの音量ゲージ上でOptionキーを押しながらクリックし、その場でキーフレームを打つ方法。インスペクターを開かずにBGMの音量変化を作れる。","group":"音量とBGMの編集"},{"name":"15.ボリュームの微調整","time":"17:11","start_seconds":1031,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=1031s","theme":"音声・BGM","explanation":"音量ゲージのドラッグで1dBずつ細かく動かせる微調整の操作。あと少しだけ下げたい場面で、大きく行き過ぎることなく狙った音量に合わせやすくなる。","group":"音量とBGMの編集"},{"name":"16.BGMのソロ","time":"17:48","start_seconds":1068,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=1068s","theme":"音声・BGM","explanation":"Option+Sで選んだ音源だけをソロ再生させる操作。他の音が混ざらない状態でその音源の音量を確認し、ちょうどよい大きさに合わせる時に使う。","group":"音量とBGMの編集"},{"name":"17.アフレコの方法","time":"18:22","start_seconds":1102,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=1102s","theme":"音声・BGM","explanation":"ウィンドウメニューの「アフレコを録音」から、FCPの中で直接ナレーションを録る方法。別ソフトで録って音声ファイルを持ち込む手順を省ける。","group":"音のつなぎと加工"},{"name":"18.縦書きタイトル","time":"19:16","start_seconds":1156,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=1156s","theme":"テロップの見た目","explanation":"標準機能では横書きしかできない縦書き文字を、プラグイン（またはMotion）で実現する方法。和風の演出などで縦書きテロップが必要な場面で使う。","group":"テロップの構成と見せ方"},{"name":"19.時短テク（Paste）","time":"20:18","start_seconds":1218,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=1218s","theme":"カット・タイムライン操作","explanation":"アプリ「Paste」にコピー履歴を残し、過去にコピーしたタイトルや効果のセットを後から呼び出す方法。よく使う組み合わせを毎回作り直す手間がなくなる。","group":"コピペとプリセットの使い回し"},{"name":"20.ライブラリの軽量化","time":"21:33","start_seconds":1293,"link":"https://www.youtube.com/watch?v=KH5naAdAsHc&t=1293s","theme":"容量・軽量化","explanation":"「生成されたライブラリファイルを削除」でレンダリングやプロキシの不要ファイルを消す方法。実例では95GBが約半分になり、Macの容量圧迫を解ける。","group":"容量と軽量化"}],"summary":"再生数が一番多い古典の20選。後半は音声編集がまとまっていて、BGM編集、ダッキング、アフレコまで入る","highlights":["オーディオダッキング","BGMの編集","エフェクトのプリセット","ライブラリの軽量化"]},{"id":"Br4mDUraN3I","title":"【超保存版！】Final Cut Pro編集効率爆上げテクニック10選！いくつ知ってる？","date":"2021-09-18","views":24863,"url":"https://www.youtube.com/watch?v=Br4mDUraN3I","techniques":[{"name":"ライブラリの活用","time":"01:26","start_seconds":86,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=86s","theme":"素材・ライブラリ管理","explanation":"よく使うBGMや効果音、素材を専用ライブラリにまとめておく方法。編集中にFinderを開かずFCP内だけで素材を呼び出せ、音量調整済みの音源もそのまま使える。","group":"素材とプロジェクトの管理"},{"name":"カットの効率化","time":"02:30","start_seconds":150,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=150s","theme":"カット・タイムライン操作","explanation":"Option+ブラケットのトリムで、カットと不要部分の削除を同時に行う操作。コマンドBで切ってBackspaceで消す2手間が1回になり、粗いカットが速くなる。","group":"カットとトリム"},{"name":"カスタムコマンド","time":"04:10","start_seconds":250,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=250s","theme":"カット・タイムライン操作","explanation":"よく使う操作に好きなキーを割り当てる設定。カットをC、トリムをVのように左手だけで完結させれば、キーボードから手を離さず編集を進められる。","group":"ショートカットの設定"},{"name":"倍速カット編集","time":"06:51","start_seconds":411,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=411s","theme":"カット・タイムライン操作","explanation":"素材を2倍速で再生しながらカットしていく方法。1時間の素材を等速で全部見る必要がなくなり、粗編集の確認時間を短縮できる。終わったら速度を100%へ戻す。","group":"カットとトリム"},{"name":"オーディオダッキング","time":"09:14","start_seconds":554,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=554s","theme":"音声・BGM","explanation":"範囲選択（R）で区間を指定し、その部分だけ音量を上げ下げする方法。キーフレームを打たずに、喋っている部分だけBGMを下げるといった調整ができる。","group":"音量とBGMの編集"},{"name":"デフォルトショートカットキー","time":"11:16","start_seconds":676,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=676s","theme":"タイトル・モーション表現","explanation":"よく使うタイトルやトランジション、エフェクトをデフォルト登録し、キー一発で呼び出す設定。毎回一覧から探してドラッグする手間がなくなる。","group":"ショートカットの設定"},{"name":"テキストプリセット","time":"14:47","start_seconds":887,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=887s","theme":"テロップの見た目","explanation":"作ったテロップの書式と見た目をプリセット保存する方法。同じデザインのテロップを次から一瞬で呼び出せ、色だけ変えたい時は見た目の属性だけの保存もできる。","group":"コピペとプリセットの使い回し"},{"name":"ペースト機能","time":"19:00","start_seconds":1140,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=1140s","theme":"色・エフェクト","explanation":"エフェクトやパラメーターの設定を別のクリップへ貼り付ける操作（属性ペースト）。同じレターボックスや拡大設定を、クリップごとに作り直さず揃えられる。","group":"コピペとプリセットの使い回し"},{"name":"新規複合クリップ","time":"21:20","start_seconds":1280,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=1280s","theme":"カット・タイムライン操作","explanation":"重ねた2つのクリップを複合クリップにまとめてからカットする方法。別々に切っていたワイプのような構成でも、1つの素材としてまとめて切って詰められる。","group":"複合クリップとクリップの構造"},{"name":"調整レイヤー","time":"23:33","start_seconds":1413,"link":"https://www.youtube.com/watch?v=Br4mDUraN3I&t=1413s","theme":"色・エフェクト","explanation":"調整レイヤー（プラグイン）にエフェクトを載せ、下にある全クリップへまとめて効かせる方法。色味やレターボックスを何十個ものクリップへ個別に当てずに済む。","group":"調整クリップと色調整"}],"summary":"一番古い効率系の10選。カスタムコマンド、倍速カット編集、テキストプリセットなど型になるもの","highlights":["カスタムコマンド","倍速カット編集","テキストプリセット","ペースト機能"]},{"id":"e_z3KYMqDN8","title":"全て無料！Final Cut Proだけで作れるシネマティックでおしゃれなタイトルを4つ紹介します！","date":"2021-08-23","views":16301,"url":"https://www.youtube.com/watch?v=e_z3KYMqDN8","techniques":[{"name":"フリッカータイトル","time":"01:03","start_seconds":63,"link":"https://www.youtube.com/watch?v=e_z3KYMqDN8&t=63s","theme":"タイトル・モーション表現","explanation":"タイトルを1フレームずつ切って間引き表示にし、点滅するフリッカー文字を作る方法。登場と退場に明滅する演出のタイトルを、FCP標準機能だけで作れる。","group":"タイトルとエンドロール"},{"name":"カットアウトタイトル","time":"05:10","start_seconds":310,"link":"https://www.youtube.com/watch?v=e_z3KYMqDN8&t=310s","theme":"タイトル・モーション表現","explanation":"シェイプとブレンドモードのシルエットアルファで、文字の形に映像をくり抜くタイトル。複合クリップ化してキーフレームを打てば、スライドする動きも付けられる。","group":"タイトルとエンドロール"},{"name":"マスキングタイトル","time":"07:36","start_seconds":456,"link":"https://www.youtube.com/watch?v=e_z3KYMqDN8&t=456s","theme":"タイトル・モーション表現","explanation":"枠（シェイプ）の中だけに文字アニメーションを見せるタイトル。シェイプマスクで枠外を隠すので、文字がはみ出さず収まりのよい登場演出になる。","group":"タイトルとエンドロール"},{"name":"グリッチタイトル","time":"11:19","start_seconds":679,"link":"https://www.youtube.com/watch?v=e_z3KYMqDN8&t=679s","theme":"タイトル・モーション表現","explanation":"無料のグリッチトランジションを文字だけに当て、さらに揺れのエフェクトを重ねるタイトル。ノイズ感のある登場演出を、映像側へ漏らさずに作れる。","group":"タイトルとエンドロール"}],"summary":"シネマティックなタイトルの作り方だけの回。全部FCP標準機能で作る","highlights":["フリッカータイトル","カットアウトタイトル","マスキングタイトル","グリッチタイトル"]},{"id":"DwjuGDNa2UI","title":"ファイナルカットプロの容量を大幅に軽くする5つの方法","date":"2022-11-21","views":31662,"url":"https://www.youtube.com/watch?v=DwjuGDNa2UI","techniques":[{"name":"バックグラウンドレンダリングをオフにする","time":"01:09","start_seconds":69,"link":"https://www.youtube.com/watch?v=DwjuGDNa2UI&t=69s","theme":"容量・軽量化","explanation":"自動レンダリングを環境設定で止め、レンダリングデータが溜まって容量を圧迫するのを防ぐ設定。重い部分だけCommand+Rで手動レンダリングすれば足りる。","group":"容量と軽量化"},{"name":"トランスコードをオフにする","time":"04:53","start_seconds":293,"link":"https://www.youtube.com/watch?v=DwjuGDNa2UI&t=293s","theme":"容量・軽量化","explanation":"最適化メディアとプロキシの自動生成を止める設定。劣化版データが溜まらず容量を節約でき、重い時だけ右クリックで後から作る運用に切り替えられる。","group":"容量と軽量化"},{"name":"メディアをコピーしない","time":"07:26","start_seconds":446,"link":"https://www.youtube.com/watch?v=DwjuGDNa2UI&t=446s","theme":"容量・軽量化","explanation":"素材をライブラリへ複製せず、元の場所を参照する「ファイルをそのままにする」読み込み方式。10GBの素材でも容量が増えない代わりに、元ファイルの管理は自分で担う。","group":"容量と軽量化"},{"name":"生成されたファイルを削除する","time":"11:39","start_seconds":699,"link":"https://www.youtube.com/watch?v=DwjuGDNa2UI&t=699s","theme":"容量・軽量化","explanation":"ライブラリを選んで「生成されたライブラリファイルを削除」を実行し、レンダリングやプロキシを一括消去する方法。編集が終わったライブラリの容量を大きく減らせる。","group":"容量と軽量化"},{"name":"未使用のメディアを削除する","time":"13:30","start_seconds":810,"link":"https://www.youtube.com/watch?v=DwjuGDNa2UI&t=810s","theme":"容量・軽量化","explanation":"使っていない素材をライブラリからまとめて削除する力技的な方法。コピー方式で溜まった未使用カットを消して容量を空けるが、作業完了後にだけ行う前提の操作。","group":"容量と軽量化"}],"summary":"容量を軽くする方法だけの回。レンダリングとトランスコードを止める設定、生成ファイルの削除","highlights":["バックグラウンドレンダリングをオフにする","トランスコードをオフにする","生成されたファイルを削除する","未使用のメディアを削除する"]}],"groups":[{"name":"範囲選択","count":4},{"name":"カットとトリム","count":8},{"name":"再生とプレビュー確認","count":5},{"name":"タイムラインの移動と配置","count":5},{"name":"コピペとプリセットの使い回し","count":9},{"name":"ショートカットの設定","count":2},{"name":"複合クリップとクリップの構造","count":5},{"name":"マルチカム","count":2},{"name":"速度とオプティカルフロー","count":4},{"name":"Ken Burnsとパンの動き","count":2},{"name":"テロップの文字組み","count":10},{"name":"テロップの色と座布団","count":5},{"name":"テロップの構成と見せ方","count":8},{"name":"テロップの作業と量産","count":4},{"name":"テロップアニメーション","count":5},{"name":"タイトルとエンドロール","count":9},{"name":"音量とBGMの編集","count":9},{"name":"音のつなぎと加工","count":5},{"name":"標準エフェクトの表現","count":11},{"name":"マスクと変形とクロップ","count":3},{"name":"ワイプの作り方","count":5},{"name":"調整クリップと色調整","count":7},{"name":"画面と表示の設定","count":8},{"name":"マーカーとToDo","count":3},{"name":"素材とプロジェクトの管理","count":6},{"name":"書き出し","count":2},{"name":"縦動画とフレーム適合","count":3},{"name":"容量と軽量化","count":6}]};
+var DATA = PAYLOAD.videos;
+var GROUPS = PAYLOAD.groups;
+var THEMES = ["カット・タイムライン操作","色・エフェクト","テロップの見た目","タイトル・モーション表現","音声・BGM","画面・表示設定","素材・ライブラリ管理","容量・軽量化","テロップ作業","書き出し・共有"];
+var state = { q:"", theme:"" };
+var byId = {};
+DATA.forEach(function(v){ byId[v.id]=v; });
+
+function fmtViews(n){ return n.toLocaleString("ja-JP"); }
+function fmtDate(s){ var p=s.split("-"); return p[0]+"年"+(+p[1])+"月"+(+p[2])+"日"; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function hl(name){
+  if(!state.q) return esc(name);
+  var i = name.toLowerCase().indexOf(state.q.toLowerCase());
+  if(i<0) return esc(name);
+  return esc(name.slice(0,i)) + "<mark>" + esc(name.slice(i,i+state.q.length)) + "</mark>" + esc(name.slice(i+state.q.length));
+}
+function match(t, v){
+  if(state.theme && t.theme!==state.theme) return false;
+  if(state.q){
+    var q = state.q.toLowerCase();
+    if(t.name.toLowerCase().indexOf(q)<0 && v.title.toLowerCase().indexOf(q)<0 && (v.summary||"").toLowerCase().indexOf(q)<0 && (t.explanation||"").toLowerCase().indexOf(q)<0 && (t.group||"").toLowerCase().indexOf(q)<0) return false;
+  }
+  return true;
+}
+function videoMatch(v){
+  if(!state.q && !state.theme) return true;
+  return v.techniques.some(function(t){ return match(t,v); });
+}
+function renderChips(){
+  var counts = {};
+  DATA.forEach(function(v){ v.techniques.forEach(function(t){ counts[t.theme]=(counts[t.theme]||0)+1; }); });
+  var html = '<button type="button" class="chip" data-theme="" aria-pressed="'+(state.theme==="")+'">すべて <span class="n">155</span></button>';
+  THEMES.forEach(function(th){
+    html += '<button type="button" class="chip" data-theme="'+esc(th)+'" aria-pressed="'+(state.theme===th)+'">'+esc(th)+' <span class="n">'+(counts[th]||0)+'</span></button>';
+  });
+  document.getElementById("chips").innerHTML = html;
+  var btns = document.querySelectorAll(".chip");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      var th = this.getAttribute("data-theme");
+      state.theme = (state.theme===th) ? "" : th;
+      render();
+    });
+  }
+}
+
+function renderVideos(){
+  var sorted = DATA.slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:0); });
+  var vhtml = "", total = 0, videoHits = 0;
+  sorted.forEach(function(v){
+    var items = v.techniques.filter(function(t){ return match(t,v); });
+    if(!items.length) return;
+    videoHits++; total += items.length;
+    vhtml += '<article class="vcard"><div class="vmeta"><span class="mono">'+fmtDate(v.date)+'</span><span>再生数 '+fmtViews(v.views)+' 回</span><span>'+v.techniques.length+' 項目</span></div>';
+    vhtml += '<h3 class="vtitle"><a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.title)+'</a></h3>';
+    if(v.summary) vhtml += '<p class="vsummary">'+esc(v.summary)+'</p>';
+    vhtml += '<p class="vlisthead">テクニック一覧（名前を押すとその場面から再生）</p><ul class="vlist">';
+    items.forEach(function(t){
+      vhtml += '<li><a href="'+esc(t.link)+'" target="_blank" rel="noopener"><span class="arr">▶</span><span class="tname">'+hl(t.name)+'</span><span class="vtag">'+esc(t.theme)+'</span></a></li>';
+    });
+    vhtml += '</ul>';
+    vhtml += '<a class="vopen" href="'+esc(v.url)+'" target="_blank" rel="noopener">動画を最初から開く ↗</a>';
+    vhtml += '</article>';
+  });
+  document.getElementById("videoList").innerHTML = vhtml;
+  return {total:total, videoHits:videoHits};
+}
+
+function renderGroups(){
+  var sorted = DATA.slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:0); });
+  var html = "";
+  GROUPS.forEach(function(g){
+    var rows = [];
+    sorted.forEach(function(v){ v.techniques.forEach(function(t){ if(t.group===g.name) rows.push({t:t,v:v}); }); });
+    if(!rows.length) return;
+    html += '<details class="gcard"><summary><span class="gname-h">'+esc(g.name)+'</span><span class="gcnt">'+rows.length+' 件</span><span class="gchev" aria-hidden="true">▶</span></summary><ul class="glist">';
+    rows.forEach(function(r){
+      html += '<li class="grow"><div class="gmain"><a class="glink" href="'+esc(r.t.link)+'" target="_blank" rel="noopener"><span class="arr">▶</span><span>'+esc(r.t.name)+'</span></a>';
+      if(r.t.explanation) html += '<p class="gexp">'+esc(r.t.explanation)+'</p>';
+      html += '</div><span class="gmeta">'+esc(r.v.title)+' <span class="gyear">'+esc(r.v.date.slice(0,4))+'年</span></span></li>';
+    });
+    html += '</ul></details>';
+  });
+  document.getElementById("groupList").innerHTML = html;
+}
+
+function renderFlat(){
+  var sorted = DATA.slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:0); });
+  var rows = [];
+  sorted.forEach(function(v){
+    v.techniques.forEach(function(t){ if(match(t,v)) rows.push({t:t,v:v}); });
+  });
+  var html = "";
+  rows.forEach(function(r){
+    html += '<div class="frow"><div class="fmain"><div class="fname-row"><a class="fname" href="'+esc(r.t.link)+'" target="_blank" rel="noopener"><span class="arr">▶</span><span>'+hl(r.t.name)+'</span></a><span class="ftag">'+esc(r.t.theme)+'</span></div>';
+    if(r.t.explanation) html += '<p class="fexp">'+hl(r.t.explanation)+'</p>';
+    html += '</div><span class="fmeta">'+esc(r.v.title)+' <span class="fdate">'+fmtDate(r.v.date)+'</span></span></div>';
+  });
+  document.getElementById("flatList").innerHTML = html;
+  var title = "絞り込み結果";
+  if(state.theme && state.q) title = "「"+state.theme+"」×「"+state.q+"」のテクニック";
+  else if(state.theme) title = "「"+state.theme+"」のテクニック";
+  else if(state.q) title = "「"+state.q+"」の検索結果";
+  document.getElementById("flatTitle").innerHTML = esc(title)+'<span class="cnt">テクニック '+rows.length+'件</span>';
+  document.getElementById("flatDesc").textContent = "テクニック名を押すと、その場面から再生されます。名前の下は活用シーンの説明です。新しい動画の順に並べています。同じテクニックが複数動画にある場合は、それぞれ分けて載せています。";
+  return { total: rows.length };
+}
+
+function render(){
+  renderChips();
+  var filtering = !!(state.q || state.theme);
+  var groupEl = document.getElementById("groupSection");
+  var videoEl = document.getElementById("videoSection");
+  var flatEl = document.getElementById("flatSection");
+  var rl = document.getElementById("resultLine");
+  if(filtering){
+    groupEl.className = "hidden";
+    videoEl.className = "hidden";
+    flatEl.className = "";
+    var fres = renderFlat();
+    document.getElementById("emptyBox").className = "empty" + (fres.total===0 ? " show" : "");
+    if(fres.total===0){
+      flatEl.className = "hidden";
+    }
+    rl.innerHTML = "絞り込み中：<b>テクニック "+fres.total+" 件</b> / 全155件";
+  } else {
+    groupEl.className = "";
+    videoEl.className = "";
+    flatEl.className = "hidden";
+    document.getElementById("flatList").innerHTML = "";
+    var res = renderVideos();
+    renderGroups();
+    document.getElementById("emptyBox").className = "empty" + (res.total===0 ? " show" : "");
+    rl.textContent = "全155テクニック・18本を表示中";
+  }
+}
+
+document.getElementById("q").addEventListener("input", function(){ state.q = this.value.trim(); render(); });
+document.getElementById("clearBtn").addEventListener("click", function(){
+  state.q=""; state.theme=""; document.getElementById("q").value=""; render();
+});
+render();
+</script>
+
+<footer style="max-width:880px;margin:40px auto 24px;padding:16px 20px;color:var(--ink2);font-size:13px;line-height:1.8;border-top:1px solid var(--line)">
+  <p style="margin:0 0 8px">このページについて</p>
+  <p style="margin:0">KAMAKENさんのYouTubeチャンネルで公開されている動画のチャプター情報と字幕をもとに、視聴者が個人的に作成した非公式の索引です。動画の著作権はKAMAKENさんに帰属します。テクニックの説明文は字幕の内容を要約したもので、正確な手順は各動画本編でご確認ください。内容に問題がある場合は削除しますので、リポジトリのIssue等でお知らせください。</p>
+</footer>
+</body>
+</html>
